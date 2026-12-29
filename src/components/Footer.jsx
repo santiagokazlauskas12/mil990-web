@@ -2,11 +2,12 @@ import { Link } from "react-router-dom";
 import { Mail, Phone } from "lucide-react";
 import { CONTACT, NAV } from "../data/site";
 import { InstagramIcon, LinkedinIcon } from "./BrandIcons";
+import { asset } from "../lib/asset";
 
 // Footer: background image with a 50% black overlay, white centered content.
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-cover bg-center text-white" style={{ backgroundImage: "url(/img/69a9c0679e1dd.png)" }}>
+    <footer className="relative overflow-hidden bg-cover bg-center text-white" style={{ backgroundImage: `url(${asset("/img/69a9c0679e1dd.png")})` }}>
       <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
       <div className="relative flex flex-col items-center px-[15px] pb-[30px] pt-[30px] text-center">
         <div className="flex gap-[10px]">

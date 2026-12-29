@@ -2,6 +2,7 @@ import { CalendarCheck, Clock, MessageCircle, Sparkles, UserCheck, Workflow } fr
 import { whatsappLink } from "../../data/site";
 import Reveal from "../Reveal";
 import { CenteredTitle, LeftRule } from "../SectionTitle";
+import { asset } from "../../lib/asset";
 
 const FEATURES = [
   { icon: MessageCircle, text: "Responde por WhatsApp al instante" },
@@ -68,7 +69,7 @@ export default function AiDevelopment() {
             <div className="overflow-hidden rounded-[20px] border border-white/10 bg-white shadow-2xl">
               <div className="flex items-center gap-3 bg-milo-600 px-5 py-4">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
-                  <img src="/img/milo/icon-mark-lavender.png" alt="" className="h-6 w-6" />
+                  <img src={asset("/img/milo/icon-mark-lavender.png")} alt="" className="h-6 w-6" />
                 </div>
                 <div>
                   <p className="text-[15px] font-bold text-white">Milo</p>
@@ -93,7 +94,7 @@ export default function AiDevelopment() {
               </div>
             </div>
             <div className="mt-5 flex items-center justify-center gap-2 text-[14px] text-neutral-400">
-              Powered by <img src="/img/milo/logo-on-color.png" alt="milo" className="h-[16px] w-auto" />
+              Powered by <img src={asset("/img/milo/logo-on-color.png")} alt="milo" className="h-[16px] w-auto" />
             </div>
           </Reveal>
         </div>

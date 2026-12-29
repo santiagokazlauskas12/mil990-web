@@ -30,4 +30,8 @@ The site has no backend: the form validates its fields and opens WhatsApp (+54 9
 
 ## Deploy
 
-Ready for Vercel (`vercel.json` rewrites every route to the SPA).
+- **GitHub Pages** (current): every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds with
+  `BASE_PATH=/<repo>/` and publishes `dist/` (with `404.html` as SPA fallback).
+- **Own domain / Vercel**: build with the default base (`npm run build`, base `/`). `vercel.json` rewrites every
+  route to the SPA. When pointing www.mil990.com at GitHub Pages, change `BASE_PATH` in the workflow to `/`.
+- `BASE_PATH` is read in `vite.config.js`; images and CMS links go through `src/lib/asset.js` so they follow it.

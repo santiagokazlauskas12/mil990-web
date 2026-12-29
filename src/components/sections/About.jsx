@@ -1,5 +1,6 @@
 import Reveal from "../Reveal";
 import { LeftRule } from "../SectionTitle";
+import { asset } from "../../lib/asset";
 
 export default function About() {
   return (
@@ -9,7 +10,7 @@ export default function About() {
           role="img"
           aria-label="Sobre MIL990"
           className="mx-auto aspect-[330/250] w-[calc(100%-30px)] bg-cover bg-center md:aspect-[606/614] md:w-full"
-          style={{ backgroundImage: "url(/img/69a9b5b470548.jpg)" }}
+          style={{ backgroundImage: `url(${asset("/img/69a9b5b470548.jpg")})` }}
         />
         <div className="text-center md:text-left">
           <h2 className="t-about text-white">Sobre MIL990</h2>

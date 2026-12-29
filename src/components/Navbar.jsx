@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, Phone, Share2, X } from "lucide-react";
 import { CONTACT, NAV, NAV_LEFT, NAV_RIGHT } from "../data/site";
 import { InstagramIcon, LinkedinIcon } from "./BrandIcons";
+import { asset } from "../lib/asset";
 
 function NavLink({ item, onClick }) {
   const { pathname } = useLocation();
@@ -63,7 +64,7 @@ export default function Navbar() {
       >
         {NAV_LEFT.map((item) => <NavLink key={item.id} item={item} />)}
         <Link to="/" className="mx-2 shrink-0" aria-label="MIL990 - Página de inicio">
-          <img src="/img/logo.png" alt="MIL990" className={`w-auto transition-[height] duration-300 ${scrolled ? "h-[46px]" : "h-[59px]"}`} />
+          <img src={asset("/img/logo.png")} alt="MIL990" className={`w-auto transition-[height] duration-300 ${scrolled ? "h-[46px]" : "h-[59px]"}`} />
         </Link>
         {NAV_RIGHT.map((item) => <NavLink key={item.id} item={item} />)}
         <div className="ml-2 flex items-center gap-4">
@@ -78,7 +79,7 @@ export default function Navbar() {
           {open ? <X size={26} /> : <Menu size={26} />}
         </button>
         <Link to="/" aria-label="MIL990 - Página de inicio">
-          <img src="/img/logo.png" alt="MIL990" className="h-[46px] w-auto" />
+          <img src={asset("/img/logo.png")} alt="MIL990" className="h-[46px] w-auto" />
         </Link>
         <a href={CONTACT.phoneHref} className="p-1 text-black" aria-label="Llamar"><Phone size={20} strokeWidth={2.5} /></a>
       </div>

@@ -1,3 +1,5 @@
+import { asset } from "../lib/asset";
+
 export const SITE_URL = "https://www.mil990.com";
 
 export const CONTACT = {
@@ -30,7 +32,7 @@ export const SERVICES = [
   {
     slug: "marketing-digital",
     title: "MARKETING DIGITAL",
-    image: "/img/69a9b8fed75ee.jpg",
+    image: asset("/img/69a9b8fed75ee.jpg"),
     items: [
       "-Growth Marketing",
       "-Social Media Management",
@@ -43,7 +45,7 @@ export const SERVICES = [
   {
     slug: "generacion-de-contenido",
     title: "GENERACION DE CONTENIDO",
-    image: "/img/69a9b8567edaf.jpg",
+    image: asset("/img/69a9b8567edaf.jpg"),
     items: [
       "Estrategia de Contenidos",
       "Fotografía Profesional",
@@ -56,7 +58,7 @@ export const SERVICES = [
   {
     slug: "dise%C3%B1o-y-desarrollo-web",
     title: "DISEÑO Y DESARROLLO WEB",
-    image: "/img/69a9b8c92764e.jpg",
+    image: asset("/img/69a9b8c92764e.jpg"),
     items: [
       "Diseño Web",
       "Desarrollo Web",
@@ -72,17 +74,17 @@ export const WHY = [
   {
     title: "Experiencia con criterio",
     text: "Contamos con más de 10 años de experiencia en marketing digital, aplicada con una mirada actual, flexible y estratégica.",
-    image: "/img/gi-69a9b7e95b305.jpg",
+    image: asset("/img/gi-69a9b7e95b305.jpg"),
   },
   {
     title: "Creatividad con sentido",
     text: "Creamos desde la idea, pero también desde el análisis. La creatividad no es un adorno: es una herramienta.",
-    image: "/img/gi-69a9b8004d9d6.jpg",
+    image: asset("/img/gi-69a9b8004d9d6.jpg"),
   },
   {
     title: "Vínculos reales",
     text: "Trabajamos desde la cercanía, la escucha y el compromiso. Nos involucramos en cada proyecto como parte del equipo.",
-    image: "/img/gi-69a9b847d5ddd.jpg",
+    image: asset("/img/gi-69a9b847d5ddd.jpg"),
   },
 ];
 

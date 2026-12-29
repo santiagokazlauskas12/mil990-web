@@ -1,4 +1,7 @@
 import content from "./content.json";
+import { asset, withBase } from "../lib/asset";
+
+const prep = (x) => ({ ...x, image: asset(x.image), html: withBase(x.html) });
 
 // Slugs are stored URL-encoded (as on the old site); route params may arrive decoded.
 const same = (a, b) => {
@@ -6,8 +9,8 @@ const same = (a, b) => {
   return norm(a) === norm(b);
 };
 
-export const services = content.services;
-export const posts = [...content.posts].sort((a, b) => b.date.localeCompare(a.date));
+export const services = content.services.map(prep);
+export const posts = content.posts.map(prep).sort((a, b) => b.date.localeCompare(a.date));
 
 export const findService = (slug) => services.find((s) => same(s.slug, slug));
 export const findPost = (slug) => posts.find((p) => same(p.slug, slug));
