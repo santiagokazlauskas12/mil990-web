@@ -1,22 +1,28 @@
 import { WHY } from "../../data/site";
+import Reveal from "../Reveal";
 import { CenteredTitle } from "../SectionTitle";
 
 export default function Why() {
   return (
-    <section id="por-que-elegir-mil990" className="scroll-mt-[70px] bg-night py-16 md:py-24">
-      <div className="mx-auto max-w-[780px] px-6">
+    <section id="por-que-elegir-mil990" className="scroll-mt-[61px] bg-night py-[50px] md:scroll-mt-[70px] md:py-[100px]">
+      <div className="wrap">
         <CenteredTitle>¿Por qué elegir MIL990?</CenteredTitle>
-        <ul className="mt-12 space-y-8">
+        <Reveal as="ul" className="mx-auto mt-[42px] max-w-[860px] space-y-[44px] md:mt-[47px] md:space-y-[25px]">
           {WHY.map((w) => (
-            <li key={w.title} className="flex items-start gap-6">
-              <img src={w.image} alt={w.title} loading="lazy" className="h-[90px] w-[90px] shrink-0 object-cover shadow-md md:h-[110px] md:w-[110px]" />
-              <div>
-                <h3 className="text-[21px] font-bold text-white">{w.title}</h3>
-                <p className="mt-2 text-[17px] leading-[1.5] text-neutral-300">{w.text}</p>
+            <li key={w.title} className="flex flex-col items-center px-[55px] text-center md:min-h-[180px] md:flex-row md:items-start md:gap-10 md:px-[10px] md:text-left">
+              <div
+                role="img"
+                aria-label={w.title}
+                className="h-[250px] w-[250px] shrink-0 rounded-[8px] bg-cover bg-center md:h-[160px] md:w-[160px]"
+                style={{ backgroundImage: `url(${w.image})` }}
+              />
+              <div className="mt-[25px] md:mt-[10px]">
+                <h3 className="t-item text-white">{w.title}</h3>
+                <p className="t-body mt-[10px] text-white md:mt-[12px]">{w.text}</p>
               </div>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </div>
     </section>
   );

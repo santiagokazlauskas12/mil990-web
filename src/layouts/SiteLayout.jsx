@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
+import ScrollTopButton from "../components/ScrollTopButton";
 import { NAV } from "../data/site";
 
 const norm = (p) => { try { return decodeURIComponent(p); } catch { return p; } };
@@ -26,10 +27,11 @@ export default function SiteLayout() {
   return (
     <>
       <Navbar />
-      <main className={isHome ? "" : "pt-[62px] lg:pt-[70px]"}>
+      <main className={isHome ? "pt-[61px] md:pt-0" : "pt-[61px] md:pt-[90px]"}>
         <Outlet />
       </main>
       <Footer />
+      <ScrollTopButton />
       <WhatsAppButton />
     </>
   );

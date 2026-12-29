@@ -1,19 +1,23 @@
+import ParallaxImage from "../ParallaxImage";
+import Reveal from "../Reveal";
 import { LeftRule } from "../SectionTitle";
 
+// Desktop: parallax image with a black card on the right, vertically centered.
+// Mobile: image band (352px) with the black card below it.
 export default function Partners() {
   return (
-    <section className="relative overflow-hidden">
-      <img src="/img/gi-69a870fa27788.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-      <div className="relative mx-auto flex min-h-[520px] max-w-[1400px] items-start justify-end px-4 py-10 md:min-h-[600px] md:px-8">
-        <div className="w-full max-w-[500px] bg-ink/95 p-8 shadow-2xl md:p-10">
-          <h2 className="text-[30px] font-bold leading-[1.2] text-white md:text-[36px]">Trabajamos como socios estratégicos</h2>
-          <LeftRule className="my-6" />
-          <p className="text-[17px] leading-[1.55] text-white">
-            En MIL990 entendemos cada proyecto como un proceso compartido. Analizamos, proponemos, ejecutamos y ajustamos
-            en conjunto. No trabajamos para las marcas. Trabajamos con las marcas.
-          </p>
-        </div>
+    <section className="bg-night md:relative md:flex md:h-[695px] md:items-center md:justify-end md:overflow-hidden">
+      <div className="relative h-[352px] overflow-hidden md:absolute md:inset-0 md:h-auto">
+        <ParallaxImage src="/img/gi-69a870fa27788.jpg" />
       </div>
+      <Reveal className="relative bg-ink px-[15px] py-[17px] text-center md:mr-[36px] md:w-[510px] md:rounded-[5px] md:px-[45px] md:py-[30px] md:text-left md:shadow-[0_20px_30px_rgba(0,0,0,0.15)]">
+        <h2 className="t-display text-white">Trabajamos como socios estratégicos</h2>
+        <LeftRule className="mx-auto my-[23px] md:mx-0 md:my-[31px]" />
+        <p className="t-lead text-white">
+          En MIL990 entendemos cada proyecto como un proceso compartido. Analizamos, proponemos, ejecutamos y ajustamos
+          en conjunto. No trabajamos para las marcas. Trabajamos con las marcas.
+        </p>
+      </Reveal>
     </section>
   );
 }

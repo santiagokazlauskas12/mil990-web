@@ -28,18 +28,18 @@ body {
 
 /* Long-form content coming from the old CMS (services + blog posts) */
 .prose-mil p {
-  @apply mb-4 text-[17px] leading-[1.6] text-neutral-300;
+  @apply mb-4 text-[18.375px] leading-[22.97px] text-white md:text-[21.656px] md:leading-[27.07px];
 }
 .prose-mil h2,
 .prose-mil h3 {
-  @apply mt-8 mb-3 text-[24px] font-bold text-white;
+  @apply mt-8 mb-3 text-[22.97px] leading-[1.25] font-bold text-white md:text-[27.07px];
 }
 .prose-mil h4 {
-  @apply mt-8 mb-3 text-[21px] font-bold text-white;
+  @apply mt-8 mb-3 text-[22.97px] leading-[1.25] font-bold text-white md:text-[27.07px];
 }
 .prose-mil ul,
 .prose-mil ol {
-  @apply mb-4 ml-6 list-disc text-[17px] leading-[1.6] text-neutral-300;
+  @apply mb-4 ml-6 list-disc text-[18.375px] leading-[22.97px] text-white md:text-[21.656px] md:leading-[27.07px];
 }
 .prose-mil ol {
   @apply list-decimal;
@@ -58,4 +58,46 @@ body {
 }
 .prose-mil blockquote {
   @apply my-6 border-l-4 border-brand pl-4 italic text-neutral-200;
+}
+
+/* ---- Type scale measured on the original (desktop >= 768px / mobile) ---- */
+.t-nav { font-size: 17px; line-height: 17px; font-weight: 700; letter-spacing: 0.53px; text-transform: capitalize; }
+.t-body { font-size: 18.375px; line-height: 22.97px; }
+.t-lead { font-size: 16.333px; line-height: 20.42px; }
+.t-display { font-size: 23px; line-height: 28.75px; font-weight: 700; }
+.t-about { font-size: 29px; line-height: 36.25px; font-weight: 700; }
+.t-section { font-size: 35.886px; line-height: 44.86px; font-weight: 400; text-transform: uppercase; }
+.t-card { font-size: 22.97px; line-height: 25.27px; font-weight: 700; }
+.t-item { font-size: 22.97px; line-height: 28.71px; font-weight: 700; }
+.t-small { font-size: 14.7px; line-height: 21px; }
+@media (min-width: 768px) {
+  .t-body { font-size: 21.656px; line-height: 27.07px; }
+  .t-lead { font-size: 25px; line-height: 31.25px; }
+  .t-display { font-size: 45px; line-height: 56.25px; }
+  .t-about { font-size: 63px; line-height: 78.75px; }
+  .t-section { font-size: 42.295px; line-height: 52.87px; }
+  .t-card { font-size: 27.07px; line-height: 29.78px; }
+  .t-item { font-size: 27.07px; line-height: 33.84px; }
+  .t-small { font-size: 17.325px; line-height: 24.75px; }
+}
+
+/* Bootstrap-like container used by the original (1290px content, 15px gutters) */
+.wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: 15px; }
+
+/* AOS-like reveal (data-aos fade-up / slide-up, 200ms ease) */
+.reveal { transition: opacity 200ms ease, transform 200ms ease; }
+.reveal[data-shown="false"].fade-up { opacity: 0; transform: translate3d(0, 100px, 0); }
+.reveal[data-shown="false"].slide-up { transform: translate3d(0, 100%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; }
+  .reveal[data-shown="false"].fade-up, .reveal[data-shown="false"].slide-up { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Chat bubbles pop in one after another when the AI section is revealed */
+.reveal[data-shown="true"] .chat-pop { animation: chat-pop 400ms ease both; }
+.reveal[data-shown="false"] .chat-pop { opacity: 0; }
+@keyframes chat-pop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal .chat-pop { animation: none !important; opacity: 1 !important; }
 }

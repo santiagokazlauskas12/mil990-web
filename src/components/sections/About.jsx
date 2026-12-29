@@ -1,14 +1,20 @@
+import Reveal from "../Reveal";
 import { LeftRule } from "../SectionTitle";
 
 export default function About() {
   return (
-    <section id="sobre-nosotros" className="scroll-mt-[70px] bg-ink py-16 md:py-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-14">
-        <img src="/img/69a9b5b470548.jpg" alt="Sobre MIL990" loading="lazy" className="w-full" />
-        <div>
-          <h2 className="text-[36px] font-bold text-white md:text-[44px]">Sobre MIL990</h2>
-          <LeftRule className="my-6" />
-          <div className="space-y-5 text-[17px] leading-[1.55] text-white">
+    <section id="sobre-nosotros" className="scroll-mt-[61px] bg-ink pb-[58px] pt-[50px] md:scroll-mt-[70px] md:pb-[100px] md:pt-[100px]">
+      <Reveal className="wrap grid items-start gap-8 md:grid-cols-[606px_minmax(0,606px)] md:gap-[48px]">
+        <div
+          role="img"
+          aria-label="Sobre MIL990"
+          className="mx-auto aspect-[330/250] w-[calc(100%-30px)] bg-cover bg-center md:aspect-[606/614] md:w-full"
+          style={{ backgroundImage: "url(/img/69a9b5b470548.jpg)" }}
+        />
+        <div className="text-center md:text-left">
+          <h2 className="t-about text-white">Sobre MIL990</h2>
+          <LeftRule className="mx-auto my-[23px] md:mx-0 md:my-[31px]" />
+          <div className="t-lead space-y-[20px] text-white md:space-y-[31px]">
             <p>
               En MIL990 trabajamos el marketing desde un lugar estratégico y creativo. Pensamos, diseñamos y ejecutamos
               ecosistemas digitales donde cada acción tiene un por qué. No hacemos promesas vacías ni fórmulas mágicas.
@@ -22,7 +28,7 @@ export default function About() {
             </p>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
