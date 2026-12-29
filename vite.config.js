@@ -6,5 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 // BASE_PATH lets the same build run at "/" (own domain) or under a sub-path (GitHub Pages).
 export default defineConfig({
   base: process.env.BASE_PATH || "/",
+  // Same value in the prerendered HTML and in the browser bundle, so hydration never mismatches.
+  define: { __BUILD_YEAR__: JSON.stringify(String(new Date().getFullYear())) },
   plugins: [react(), tailwindcss()],
 })

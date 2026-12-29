@@ -9,7 +9,7 @@ export { posts, services } from "./data/content.js";
 export function render(url) {
   const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
   return renderToString(
-    <StaticRouter location={url} basename={basename}>
+    <StaticRouter location={basename === "/" ? url : basename + url} basename={basename}>
       <App />
     </StaticRouter>,
   );

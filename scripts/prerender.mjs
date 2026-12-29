@@ -13,8 +13,9 @@ const template = readFileSync(join(dist, "index.html"), "utf8");
 const page = (url) => {
   const meta = pageMeta(url);
   return template
-    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, headHtml(meta))
-    .replace('<div id="root"></div>', `<div id="root">${render(url)}</div>`);
+    // Replacer functions: rendered content may contain "$&"-like sequences that string replacement would expand.
+    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, () => headHtml(meta))
+    .replace('<div id="root"></div>', () => `<div id="root">${render(url)}</div>`);
 };
 
 for (const route of ROUTES) {

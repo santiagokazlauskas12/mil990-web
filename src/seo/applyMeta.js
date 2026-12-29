@@ -14,6 +14,9 @@ export function applyMeta(m) {
   canonical.href = m.canonical;
   for (const [k, v] of [["og:type", m.type], ["og:title", m.title], ["og:description", m.description], ["og:url", m.canonical], ["og:image", m.image]]) setMeta("property", k, v);
   for (const [k, v] of [["twitter:title", m.title], ["twitter:description", m.description], ["twitter:image", m.image]]) setMeta("name", k, v);
+  const published = document.head.querySelector('meta[property="article:published_time"]');
+  if (m.published) setMeta("property", "article:published_time", m.published);
+  else published?.remove();
   let ld = document.head.querySelector('script[type="application/ld+json"]');
   if (m.jsonLd) {
     if (!ld) { ld = document.createElement("script"); ld.type = "application/ld+json"; document.head.appendChild(ld); }

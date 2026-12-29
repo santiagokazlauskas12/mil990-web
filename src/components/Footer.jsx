@@ -27,7 +27,7 @@ export default function Footer() {
             <li key={item.id}><Link to={item.path} className="t-nav text-[17.325px] hover:underline">{item.label}</Link></li>
           ))}
         </ul>
-        <p className="t-small mt-[20px]">Copyright © {new Date().getFullYear()} Todos los derechos reservados - MIL990</p>
+        <p className="t-small mt-[20px]">Copyright © {__BUILD_YEAR__} Todos los derechos reservados - MIL990</p>
         <Link to="/privacy/" className="t-small mt-[10px] leading-[20px] hover:underline">Privacidad</Link>
       </div>
     </footer>
