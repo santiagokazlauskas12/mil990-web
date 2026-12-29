@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, Phone, Share2, X } from "lucide-react";
 import { CONTACT, NAV, NAV_LEFT, NAV_RIGHT } from "../data/site";
+import { normalizePath } from "../seo/meta";
 import { InstagramIcon, LinkedinIcon } from "./BrandIcons";
 import { asset } from "../lib/asset";
 
 function NavLink({ item, onClick }) {
   const { pathname } = useLocation();
-  const active = pathname === item.path || (item.id === "blog" && pathname.startsWith("/blog"));
+  const active = normalizePath(pathname) === normalizePath(item.path) || (item.id === "blog" && pathname.startsWith("/blog"));
   return (
     <Link
       to={item.path}

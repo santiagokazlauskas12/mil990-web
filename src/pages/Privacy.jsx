@@ -1,9 +1,7 @@
-import useSeo from "../hooks/useSeo";
 import { CONTACT } from "../data/site";
 import PageHeader from "../components/PageHeader";
 
 export default function Privacy() {
-  useSeo({ title: "Privacidad - MIL990", description: "Política de privacidad de MIL990.", path: "/privacy" });
   return (
     <section className="pb-20">
       <PageHeader title="Privacidad" crumbs={[{ label: "Privacidad" }]} />

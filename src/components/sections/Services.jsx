@@ -12,7 +12,7 @@ export default function Services() {
           {SERVICES.map((s) => (
             <Link
               key={s.slug}
-              to={`/servicios/${s.slug}`}
+              to={`/servicios/${s.slug}/`}
               className="group flex flex-col overflow-hidden rounded-t-[8px] border-b-[5px] border-neutral-300 bg-paper text-black shadow-[0_2px_12px_rgba(0,0,0,0.25)] transition-shadow duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.45)] md:min-h-[510px]"
             >
               <div className="h-[208px] overflow-hidden md:h-[200px]">

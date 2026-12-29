@@ -1,10 +1,8 @@
-import useSeo from "../hooks/useSeo";
 import { posts } from "../data/content";
 import PageHeader from "../components/PageHeader";
 import PostCard from "../components/PostCard";
 
 export default function BlogIndex() {
-  useSeo({ title: "Blog - MIL990", description: "Ideas, estrategia y marketing digital desde la mirada de MIL990.", path: "/blog" });
   return (
     <section className="pb-20">
       <PageHeader title="Blog" crumbs={[{ label: "Blog" }]} />

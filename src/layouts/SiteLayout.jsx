@@ -5,15 +5,20 @@ import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
 import ScrollTopButton from "../components/ScrollTopButton";
 import { NAV } from "../data/site";
+import { normalizePath, pageMeta } from "../seo/meta";
+import { applyMeta } from "../seo/applyMeta";
 
-const norm = (p) => { try { return decodeURIComponent(p); } catch { return p; } };
 // Old Site123 URLs like /servicios or /contacto are sections of the home page.
-export const sectionForPath = (pathname) => NAV.find((n) => n.path !== "/" && n.id !== "blog" && norm(n.path) === norm(pathname))?.id;
+export const sectionForPath = (pathname) => NAV.find((n) => n.path !== "/" && n.id !== "blog" && normalizePath(n.path) === normalizePath(pathname))?.id;
 
 export default function SiteLayout() {
   const { pathname } = useLocation();
   const section = sectionForPath(pathname);
   const isHome = pathname === "/" || Boolean(section);
+
+  useEffect(() => {
+    applyMeta(pageMeta(pathname));
+  }, [pathname]);
 
   useEffect(() => {
     if (section) {

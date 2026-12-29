@@ -1,5 +1,4 @@
 import { Link, useParams } from "react-router-dom";
-import useSeo from "../hooks/useSeo";
 import { findPost, formatDate, posts } from "../data/content";
 import PageHeader from "../components/PageHeader";
 import NotFound from "./NotFound";
@@ -7,17 +6,11 @@ import NotFound from "./NotFound";
 export default function BlogPost() {
   const { slug } = useParams();
   const post = findPost(slug);
-  useSeo({
-    title: post ? `${post.title} - MIL990` : "Página no encontrada - MIL990",
-    description: post?.description,
-    path: post ? `/blog/${post.slug}` : "/",
-    image: post ? `https://www.mil990.com${post.image}` : undefined,
-  });
   if (!post) return <NotFound />;
   const related = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
   return (
     <article className="pb-20">
-      <PageHeader title={post.title} crumbs={[{ label: "Blog", to: "/blog" }, { label: post.title }]} />
+      <PageHeader title={post.title} crumbs={[{ label: "Blog", to: "/blog/" }, { label: post.title }]} />
       <div className="mx-auto mt-6 max-w-3xl px-6">
         <p className="text-center text-[14px] text-neutral-400">
           tiempo estimado de lectura : {post.readingTime} · <time dateTime={post.date}>{formatDate(post.date)}</time>
@@ -33,7 +26,7 @@ export default function BlogPost() {
         <ul className="mt-6 grid gap-6 sm:grid-cols-3">
           {related.map((p) => (
             <li key={p.slug}>
-              <Link to={`/blog/${p.slug}`} className="group block">
+              <Link to={`/blog/${p.slug}/`} className="group block">
                 <img src={p.image} alt={p.title} loading="lazy" className="aspect-[7/5] w-full object-cover" />
                 <p className="mt-2 text-[16px] font-bold leading-[1.3] text-white group-hover:text-brand">{p.title}</p>
               </Link>

@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 // Blog card as on the original home: image (300px, natural height) + reading time,
 // then title, full excerpt and "Más información". Stacked on mobile.
 export default function PostCard({ post }) {
-  const href = `/blog/${post.slug}`;
+  const href = `/blog/${post.slug}/`;
   return (
     <article className="flex flex-col gap-[10px] md:flex-row md:gap-[30px]">
       <div className="md:w-[300px] md:shrink-0">

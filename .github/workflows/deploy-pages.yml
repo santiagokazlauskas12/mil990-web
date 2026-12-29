@@ -28,6 +28,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /
+      # Block the deploy if any page lost its title, canonical, JSON-LD or prerendered content.
+      - run: npm run check:seo
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

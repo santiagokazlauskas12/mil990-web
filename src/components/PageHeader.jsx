@@ -11,7 +11,7 @@ export default function PageHeader({ title, crumbs = [] }) {
           <span key={c.label}> / {c.to ? <Link to={c.to} className="hover:text-white">{c.label}</Link> : <span className="text-neutral-200">{c.label}</span>}</span>
         ))}
       </nav>
-      <CenteredTitle>{title}</CenteredTitle>
+      <CenteredTitle as="h1">{title}</CenteredTitle>
     </div>
   );
 }
