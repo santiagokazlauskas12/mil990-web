@@ -1,0 +1,35 @@
+Feature: migrate www.mil990.com (Site123) to React + Vite + Tailwind 4 (Vercel-ready), cloned identically,
+plus a new "Desarrollo con IA" section using milo landing icons/assets.
+
+## Specs
+- S1: "clonar identicamente la pagina de mil990 q la hice yo, en otra tecnologia por q la vamos a mudar https://www.mil990.com/" — same home sections, texts, images, colors, typography (Roboto Condensed) and nav; same contact data (+54-15-2508-1828 Whatsapp, mil990.agencia@gmail.com, Instagram mil990.agencia, LinkedIn company/mil990).
+- S2: Same URLs as the current site for subpages so the move keeps SEO: /servicios/<slug>, /blog, /blog/<slug>, /privacy.
+- S3: "agregale una seccion que sea desarrollo con ia, bot inteligente para tu negocio , con alguna catchfrase"
+- S4: "usa de la landing page de milo iconos y eso" (lucide-react icons + milo brand assets from ~/milo/miloLanding).
+- S5: Tech: same stack as miloLanding (React 19, Vite, Tailwind 4, lucide-react, react-router, vercel.json SPA rewrite). Images self-hosted under public/img.
+
+## Tasks
+- T1 (S5) scaffold + Navbar, Footer, WhatsAppButton, BrandIcons, SectionTitle, data/site.js, content.json, assets — inline — done
+- T2 (S1, S4) home page: nav, hero, about, services, partners banner, why, contact, blog cards, footer — inline — done
+- T3 (S3, S4) AI section "Desarrollo con IA" in home + nav link — inline — done
+- T4 (S2) subpages: services, blog index + posts, privacy — inline — done
+- T5 build + visual check vs original (headless Chrome screenshots) — inline — done (build OK, screenshots desktop+mobile reviewed)
+
+## Log
+- L1: "proyecto nuevo, vamos a clonar identicamente la pagina de mil990 q la hice yo, en otra tecnologia por q la vamos a mudar https://www.mil990.com/  agregale una seccion que sea desarrollo con ia, bot inteligente para tu negocio , con alguna catchfrase, usa de la  landing page de milo iconos y eso, tenes el acceso al repo"
+- L2: Original is Site123 (Caddy, cdn-files-a.com). Stack chosen to match miloLanding (Vercel). Project at ~/mil990-web.
+- L3 (visual spec observed from 1440x900 / 390x844 screenshots of the original, /tmp/mil990site/shots/):
+  - Nav: fixed, amber #ffb400, dark bold capitalized links split around a centered logo (done: src/components/Navbar.jsx).
+  - Hero (#inicio): 100vh, bg image /img/gi-69a870d067bf0.jpg cover; left 50% covered by a dark overlay (#222 ~85% opacity); text vertically centered in that left half: h1 "Servicios digitales pensados para tu negocio" white bold ~40px, 70px white rule (LeftRule), h2 subtitle "Ideas claras. Ejecución precisa. Resultados que se sostienen." white regular ~20px. Mobile: overlay full width.
+  - About (#sobre-nosotros): black bg; two columns: image /img/69a9b5b470548.jpg left (square), right: "Sobre MIL990" bold ~44px + LeftRule + 4 paragraphs (texts in /tmp/mil990tools/content.txt, quote verbatim incl. "¿Qué podemos hacer por vos?" and "Trabajamos de forma modular e integral...").
+  - Services (#servicios): bg #222; CenteredTitle "Servicios"; 3 white cards (image top ~230px object-cover, uppercase bold black title, list items black ~18px; slight shadow, bottom border light). Each card links to /servicios/<slug>. Data: SERVICES in src/data/site.js.
+  - Partners: full-width bg image /img/gi-69a870fa27788.jpg (~600px tall), black box on the right (~35% width) with "Trabajamos como socios estratégicos" bold ~36px, LeftRule, text "En MIL990 entendemos cada proyecto como un proceso compartido. Analizamos, proponemos, ejecutamos y ajustamos en conjunto.No trabajamos para las marcas. Trabajamos con las marcas." (keep verbatim; add a space after "conjunto." is acceptable fix? NO - keep verbatim except that obvious missing space may be fixed).
+  - Why (#por-que-elegir-mil990): bg #222; CenteredTitle "¿Por qué elegir MIL990?"; centered column max ~760px; 3 rows: small square image (~110px) left + bold title + text. Data: WHY.
+  - Contact (#contacto): bg #222; CenteredTitle "Contacto"; centered h4 "¿Tenés un proyecto en mente o una idea que querés desarrollar?" + "Completa el formulario y coordinamos una primera charla."; two columns: left phone (+54-15-2508-1828 - Whatsapp), email, round Instagram/LinkedIn icons; right form with light-gray (#e0e0e0-ish) inputs: Nombre *, Teléfono, Dirección de correo electrónico *, Mensaje * (textarea), submit button "Contacto". No backend: on submit validate required fields and open WhatsApp (whatsappLink) with a prefilled message containing the fields.
+  - Blog (#blog): bg #222; CenteredTitle "Blog"; 2-column grid of 6 cards (HOME_POSTS order): image left (~210x150 object-cover), right: title bold white ~22px, excerpt (post.description) gray, "Más información >" link; under image "tiempo estimado de lectura : N". Link to /blog/<slug>.
+  - Footer + floating WhatsApp button with bubble "Hola! contanos como te podemos ayudar.": done.
+  - Original also shows a promo popup ("¿Querés vender más sin gastar de más?" / "ANÁLISIS GRATUITO"): intentionally NOT cloned.
+  - Original /privacy is empty (only nav/footer). New /privacy: short generic privacy text about contact form data + contact email.
+- L4: Content data: src/data/content.json = {services:[{slug,title,image,description,html}], posts:[{slug,title,date,readingTime,image,description,tags,html}]} extracted from the original pages; html is pre-sanitized (p,h2-h4,ul,ol,li,strong,em,a,img,br,blockquote); render with dangerouslySetInnerHTML inside .prose-mil (defined in src/index.css). Slugs keep the original URL-encoded form (e.g. "dise%C3%B1o-y-desarrollo-web"); match route params against both encoded and decoded forms.
+- L5: AI section (S3, S4) design decision: placed between Partners and Why; id "desarrollo-con-ia" (nav link already added). Keeps MIL990 dark look but with milo accents (--color-milo-*). Header: small pill "Desarrollo con IA" with lucide Sparkles; title "Bot inteligente para tu negocio"; catchphrase big: "Tu negocio no duerme. Tu atención tampoco."; short paragraph about developing AI assistants for WhatsApp that learn the business, answer 24/7 and hand off to a person; 6 feature cards with lucide icons in rounded milo-tinted containers (MessageCircle "Responde por WhatsApp al instante", Sparkles "Aprende cómo funciona tu negocio", Clock "Atiende las 24 horas, todos los días", CalendarCheck "Toma reservas, turnos y pedidos", UserCheck "Deriva a una persona cuando hace falta", Workflow "Automatizaciones y desarrollos a medida"); a chat mockup like ~/milo/miloLanding/src/components/Hero.jsx (header with /img/milo/icon-mark-lavender.png, "Milo", "En línea"; 4 bubbles); CTAs "Quiero mi bot" -> whatsappLink("Hola! Quiero un bot inteligente para mi negocio.") and "Conocé milo" -> https://www.mil0-app.com (new tab); small "Powered by" + /img/milo/logo-on-color.png.
+- L6: Writer delegation unavailable (session root /Users/santiago is not the project root) → T2-T5 done inline. Fixes after visual check: hero text left-aligned, home blog excerpts restored (content.json posts[].excerpt), WhatsApp greeting bubble hidden on mobile + auto-dismiss 10s. Contact form opens WhatsApp prefilled (no backend).

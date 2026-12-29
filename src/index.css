@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Roboto Condensed", Arial, sans-serif;
+
+  /* MIL990 theme (from the Site123 theme CSS) */
+  --color-brand: #ffb400; /* nav, footer, accents */
+  --color-brand-dark: #e6a200;
+  --color-ink: #000000; /* about / partners boxes */
+  --color-night: #222222; /* main dark sections */
+  --color-night-soft: #2c2c2c;
+  --color-paper: #fafafa;
+
+  /* milo accents, only inside the AI section */
+  --color-milo-300: #b0b3f6;
+  --color-milo-500: #7248ea;
+  --color-milo-600: #6514e3;
+  --color-whatsapp: #25d366;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-night font-sans text-white antialiased;
+}
+
+/* Long-form content coming from the old CMS (services + blog posts) */
+.prose-mil p {
+  @apply mb-4 text-[17px] leading-[1.6] text-neutral-300;
+}
+.prose-mil h2,
+.prose-mil h3 {
+  @apply mt-8 mb-3 text-[24px] font-bold text-white;
+}
+.prose-mil h4 {
+  @apply mt-8 mb-3 text-[21px] font-bold text-white;
+}
+.prose-mil ul,
+.prose-mil ol {
+  @apply mb-4 ml-6 list-disc text-[17px] leading-[1.6] text-neutral-300;
+}
+.prose-mil ol {
+  @apply list-decimal;
+}
+.prose-mil li {
+  @apply mb-1;
+}
+.prose-mil strong {
+  @apply text-white;
+}
+.prose-mil a {
+  @apply text-brand underline underline-offset-2;
+}
+.prose-mil img {
+  @apply my-6 w-full rounded-sm;
+}
+.prose-mil blockquote {
+  @apply my-6 border-l-4 border-brand pl-4 italic text-neutral-200;
+}
