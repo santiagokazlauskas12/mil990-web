@@ -17,14 +17,14 @@ export const whatsappLink = (text) =>
 // Section anchors. `path` keeps the old Site123 URLs working.
 export const NAV_LEFT = [
   { label: "Página de inicio", id: "inicio", path: "/" },
-  { label: "Sobre nosotros", id: "sobre-nosotros", path: "/sobre-nosotros" },
-  { label: "Servicios", id: "servicios", path: "/servicios" },
-  { label: "Desarrollo con IA", id: "desarrollo-con-ia", path: "/desarrollo-con-ia" },
+  { label: "Sobre nosotros", id: "sobre-nosotros", path: "/sobre-nosotros/" },
+  { label: "Servicios", id: "servicios", path: "/servicios/" },
+  { label: "Desarrollo con IA", id: "desarrollo-con-ia", path: "/desarrollo-con-ia/" },
 ];
 export const NAV_RIGHT = [
-  { label: "¿Por qué elegir MIL990?", id: "por-que-elegir-mil990", path: "/por-qu%C3%A9-elegir-mil990" },
-  { label: "Contacto", id: "contacto", path: "/contacto" },
-  { label: "Blog", id: "blog", path: "/blog" },
+  { label: "¿Por qué elegir MIL990?", id: "por-que-elegir-mil990", path: "/por-qu%C3%A9-elegir-mil990/" },
+  { label: "Contacto", id: "contacto", path: "/contacto/" },
+  { label: "Blog", id: "blog", path: "/blog/" },
 ];
 export const NAV = [...NAV_LEFT, ...NAV_RIGHT];
 
@@ -32,7 +32,7 @@ export const SERVICES = [
   {
     slug: "marketing-digital",
     title: "MARKETING DIGITAL",
-    image: asset("/img/69a9b8fed75ee.jpg"),
+    image: asset("/img/69a9b8fed75ee.webp"),
     items: [
       "-Growth Marketing",
       "-Social Media Management",
@@ -45,7 +45,7 @@ export const SERVICES = [
   {
     slug: "generacion-de-contenido",
     title: "GENERACION DE CONTENIDO",
-    image: asset("/img/69a9b8567edaf.jpg"),
+    image: asset("/img/69a9b8567edaf.webp"),
     items: [
       "Estrategia de Contenidos",
       "Fotografía Profesional",
@@ -58,7 +58,7 @@ export const SERVICES = [
   {
     slug: "dise%C3%B1o-y-desarrollo-web",
     title: "DISEÑO Y DESARROLLO WEB",
-    image: asset("/img/69a9b8c92764e.jpg"),
+    image: asset("/img/69a9b8c92764e.webp"),
     items: [
       "Diseño Web",
       "Desarrollo Web",
@@ -74,17 +74,17 @@ export const WHY = [
   {
     title: "Experiencia con criterio",
     text: "Contamos con más de 10 años de experiencia en marketing digital, aplicada con una mirada actual, flexible y estratégica.",
-    image: asset("/img/gi-69a9b7e95b305.jpg"),
+    image: asset("/img/gi-69a9b7e95b305.webp"),
   },
   {
     title: "Creatividad con sentido",
     text: "Creamos desde la idea, pero también desde el análisis. La creatividad no es un adorno: es una herramienta.",
-    image: asset("/img/gi-69a9b8004d9d6.jpg"),
+    image: asset("/img/gi-69a9b8004d9d6.webp"),
   },
   {
     title: "Vínculos reales",
     text: "Trabajamos desde la cercanía, la escucha y el compromiso. Nos involucramos en cada proyecto como parte del equipo.",
-    image: asset("/img/gi-69a9b847d5ddd.jpg"),
+    image: asset("/img/gi-69a9b847d5ddd.webp"),
   },
 ];
 

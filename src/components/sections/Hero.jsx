@@ -8,7 +8,7 @@ import { asset } from "../../lib/asset";
 export default function Hero() {
   return (
     <section id="inicio" className="relative flex h-[300px] items-center overflow-hidden bg-night md:h-[100svh] md:min-h-[640px]">
-      <ParallaxImage src={asset("/img/gi-69a870d067bf0.jpg")} priority />
+      <ParallaxImage src={asset("/img/gi-69a870d067bf0.webp")} priority />
       <div className="absolute inset-0 bg-black/80 md:right-1/2" aria-hidden="true" />
       <div className="relative w-full md:w-1/2 md:pt-[90px]">
         <div className="px-[15px] text-center md:pl-[75px] md:pr-[64px] md:text-left">
