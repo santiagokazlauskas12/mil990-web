@@ -1,0 +1,36 @@
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import WhatsAppButton from "../components/WhatsAppButton";
+import { NAV } from "../data/site";
+
+const norm = (p) => { try { return decodeURIComponent(p); } catch { return p; } };
+// Old Site123 URLs like /servicios or /contacto are sections of the home page.
+export const sectionForPath = (pathname) => NAV.find((n) => n.path !== "/" && n.id !== "blog" && norm(n.path) === norm(pathname))?.id;
+
+export default function SiteLayout() {
+  const { pathname } = useLocation();
+  const section = sectionForPath(pathname);
+  const isHome = pathname === "/" || Boolean(section);
+
+  useEffect(() => {
+    if (section) {
+      // wait a frame so the home sections exist before scrolling
+      requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({ behavior: "smooth" }));
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, section]);
+
+  return (
+    <>
+      <Navbar />
+      <main className={isHome ? "" : "pt-[62px] lg:pt-[70px]"}>
+        <Outlet />
+      </main>
+      <Footer />
+      <WhatsAppButton />
+    </>
+  );
+}
